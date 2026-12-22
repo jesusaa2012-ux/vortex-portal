@@ -36,7 +36,7 @@ button, input {
   position: absolute;
   inset: -50%;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
   background-image:
     radial-gradient(1px 1px at 10% 20%, #ffffffaa 99%, transparent),
     radial-gradient(1px 1px at 30% 70%, #a98affaa 99%, transparent),
