@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { supabase } from "./supabase";
 import "./App.css";
@@ -77,7 +76,11 @@ function App() {
 
   return (
     <main className="vortex">
-      <div className="background-glow" />
+      <div className="background-glow">
+        <div className="orbit-ring ring-one" />
+        <div className="orbit-ring ring-two" />
+        <div className="orbit-ring ring-three" />
+      </div>
 
       <header className="topbar">
         <div className="brand">
