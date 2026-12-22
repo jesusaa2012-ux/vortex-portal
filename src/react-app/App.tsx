@@ -17,7 +17,6 @@ function App() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
 
-  // Detectar cuando el usuario abre un enlace de recuperación
   useEffect(() => {
     const {
       data: { subscription },
@@ -41,7 +40,6 @@ function App() {
     setMessage("");
 
     try {
-      // REGISTRO
       if (mode === "register") {
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -63,10 +61,7 @@ function App() {
         } else {
           setMessage("¡Tu cuenta ha sido creada correctamente!");
         }
-      }
-
-      // INICIO DE SESIÓN
-      else if (mode === "login") {
+      } else if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({
           email,
           password,
@@ -76,10 +71,7 @@ function App() {
 
         setMessageType("success");
         setMessage("¡Inicio de sesión exitoso! Bienvenido a Vortex.");
-      }
-
-      // SOLICITAR RECUPERACIÓN
-      else if (mode === "forgot") {
+      } else if (mode === "forgot") {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: window.location.origin,
         });
@@ -90,10 +82,7 @@ function App() {
         setMessage(
           "Si existe una cuenta con ese correo, recibirás un enlace para recuperar tu contraseña. Revisa tu bandeja de entrada."
         );
-      }
-
-      // CAMBIAR CONTRASEÑA
-      else if (mode === "reset") {
+      } else if (mode === "reset") {
         const { error } = await supabase.auth.updateUser({
           password,
         });
@@ -129,7 +118,6 @@ function App() {
 
   return (
     <main className="vortex">
-
       {/* VIDEO DE FONDO */}
       <video
         className="background-video"
@@ -185,29 +173,7 @@ function App() {
                   : "Establece una nueva contraseña para tu cuenta."}
           </p>
 
-          {/* PESTAÑAS */}
-          {(mode === "login" || mode === "register") && (
-            <div className="tabs">
-              <button
-                type="button"
-                className={mode === "login" ? "active" : ""}
-                onClick={() => changeMode("login")}
-              >
-                Iniciar sesión
-              </button>
-
-              <button
-                type="button"
-                className={mode === "register" ? "active" : ""}
-                onClick={() => changeMode("register")}
-              >
-                Registrarse
-              </button>
-            </div>
-          )}
-
           <form onSubmit={handleSubmit}>
-
             {/* NOMBRE DE USUARIO */}
             {mode === "register" && (
               <label>
@@ -267,32 +233,6 @@ function App() {
               </label>
             )}
 
-            {/* OLVIDÉ MI CONTRASEÑA */}
-            {mode === "login" && (
-              <div style={{ textAlign: "right", marginBottom: "18px" }}>
-                <button
-                  type="button"
-                  onClick={() => changeMode("forgot")}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    color: "#ffbd36",
-                    cursor: "pointer",
-                    fontSize: "11px",
-                  }}
-                >
-                  ¿Olvidaste tu contraseña?
-                </button>
-              </div>
-            )}
-
-            {/* CONDICIONES */}
-            {mode === "register" && (
-              <p className="terms">
-                Al registrarte aceptas las condiciones de Vortex Portal.
-              </p>
-            )}
-
             {/* MENSAJES */}
             {message && (
               <div
@@ -333,6 +273,63 @@ function App() {
 
               <span>→</span>
             </button>
+
+            {/* ENLACES PEQUEÑOS */}
+            {mode === "login" && (
+              <div style={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "10px",
+                marginTop: "16px",
+              }}>
+                <button
+                  type="button"
+                  onClick={() => changeMode("register")}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: "#ffbd36",
+                    cursor: "pointer",
+                    fontSize: "12px",
+                  }}
+                >
+                  ¿No tienes cuenta? Regístrate
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => changeMode("forgot")}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: "#aaa",
+                    cursor: "pointer",
+                    fontSize: "11px",
+                  }}
+                >
+                  ¿Olvidaste tu contraseña?
+                </button>
+              </div>
+            )}
+
+            {mode === "register" && (
+              <button
+                type="button"
+                onClick={() => changeMode("login")}
+                style={{
+                  display: "block",
+                  margin: "16px auto 0",
+                  background: "transparent",
+                  border: "none",
+                  color: "#ffbd36",
+                  cursor: "pointer",
+                  fontSize: "12px",
+                }}
+              >
+                ¿Ya tienes cuenta? Inicia sesión
+              </button>
+            )}
           </form>
 
           {/* VOLVER */}
@@ -365,7 +362,6 @@ function App() {
         <span>© 2026 VORTEX PORTAL</span>
         <span>POWERED BY VORTEX</span>
       </footer>
-
     </main>
   );
 }
