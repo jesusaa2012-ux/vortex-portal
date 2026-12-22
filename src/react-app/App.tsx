@@ -218,15 +218,20 @@ function App() {
               <p>Síguenos en nuestras redes oficiales.</p>
             </div>
 
-            <div className="social-grid">
-              <div className="social-card">
-                <span className="social-icon">◉</span>
-                <div>
-                  <h3>Discord</h3>
-                  <p>Únete a nuestra comunidad</p>
-                  <small>ENLACE PRÓXIMAMENTE</small>
-                </div>
-              </div>
+            <a
+  className="social-card"
+  href="https://discord.gg/x9C45ssEM"
+  target="_blank"
+  rel="noopener noreferrer"
+  style={{ textDecoration: "none", color: "inherit" }}
+>
+  <span className="social-icon">◉</span>
+  <div>
+    <h3>Discord</h3>
+    <p>Únete a nuestra comunidad</p>
+    <small>UNIRSE AL SERVIDOR ↗</small>
+  </div>
+</a>
 
               <div className="social-card">
                 <span className="social-icon">▶</span>
