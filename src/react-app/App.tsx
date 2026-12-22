@@ -77,9 +77,9 @@ function App() {
   return (
     <main className="vortex">
       <div className="background-glow">
-        <div className="orbit-ring ring-one" />
-        <div className="orbit-ring ring-two" />
-        <div className="orbit-ring ring-three" />
+        <div className="accretion-disk" />
+        <div className="lensing-arc" />
+        <div className="lower-arc" />
       </div>
 
       <header className="topbar">
