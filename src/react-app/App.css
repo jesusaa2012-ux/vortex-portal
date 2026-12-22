@@ -54,120 +54,113 @@ body {
   background: radial-gradient(ellipse at center, transparent 20%, #000 100%);
 }
 
+/* Agujero negro y disco de acrecion */
 .background-glow {
   position: absolute;
   z-index: 1;
-  width: min(850px, 100vw);
-  height: min(850px, 100vw);
+  width: min(1180px, 125vw);
+  height: min(620px, 75vh);
   top: 48%;
   left: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  display: grid;
-  place-items: center;
+  perspective: 1000px;
 }
 
+/* Sombra central del agujero negro */
 .background-glow::before {
   content: "";
   position: absolute;
-  width: 36%;
-  height: 36%;
+  left: 62%;
+  top: 50%;
+  width: 25%;
+  height: 47%;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #000;
-  box-shadow:
-    0 0 25px #000,
-    0 0 70px rgba(255, 165, 0, .35),
-    0 0 130px rgba(255, 125, 0, .25);
-  z-index: 3;
+  z-index: 5;
+  box-shadow: 0 0 30px 18px #000, 0 0 65px 22px rgba(255, 95, 15, .24);
 }
 
+/* Disco horizontal brillante, delante y detrás del agujero */
 .background-glow::after {
   content: "";
   position: absolute;
-  width: 75%;
-  height: 75%;
-  border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    #ffb000 35deg,
-    #fff0b0 65deg,
-    #ff7900 110deg,
-    #7d3300 160deg,
-    transparent 210deg,
-    #ffb000 270deg,
-    #fff1bd 320deg,
-    transparent 360deg
-  );
-  filter: blur(12px);
-  mask: radial-gradient(ellipse, transparent 30%, #000 34%, #000 43%, transparent 49%);
-  -webkit-mask: radial-gradient(ellipse, transparent 30%, #000 34%, #000 43%, transparent 49%);
-  animation: blackHole 18s linear infinite;
-  z-index: 1;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 22%;
+  transform: translateY(-50%) rotate(-2deg);
+  background:
+    linear-gradient(to bottom,
+      transparent 0%,
+      rgba(111, 35, 8, .15) 18%,
+      rgba(255, 105, 25, .72) 36%,
+      #fff0c2 47%,
+      #fff 50%,
+      #ffd18a 54%,
+      rgba(255, 105, 20, .85) 66%,
+      rgba(75, 23, 7, .2) 83%,
+      transparent 100%);
+  filter: blur(7px);
+  box-shadow: 0 0 25px rgba(255, 112, 25, .8), 0 0 70px rgba(255, 72, 10, .35);
+  z-index: 3;
 }
 
-@keyframes blackHole {
-  to { transform: rotate(360deg); }
+.accretion-disk,
+.lensing-arc,
+.lower-arc {
+  position: absolute;
+  left: 62%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.accretion-disk {
+  width: 70%;
+  height: 30%;
+  border: 3px solid rgba(255, 156, 75, .8);
+  border-left-color: rgba(255, 183, 105, .12);
+  border-right-color: rgba(255, 220, 170, .9);
+  filter: blur(2px);
+  box-shadow: 0 0 12px #ff8b35, inset 0 0 10px rgba(255, 122, 36, .7);
+  transform: translate(-50%, -50%) rotate(-2deg);
+  z-index: 2;
+}
+
+.lensing-arc {
+  width: 27%;
+  height: 48%;
+  border: 4px solid transparent;
+  border-top-color: #fff0d1;
+  border-left-color: rgba(255, 150, 75, .75);
+  border-right-color: rgba(255, 150, 75, .75);
+  filter: drop-shadow(0 0 8px #ff8a3b) drop-shadow(0 0 18px #ff5d1a);
+  z-index: 4;
+}
+
+.lower-arc {
+  width: 27%;
+  height: 48%;
+  border: 2px solid rgba(255, 174, 105, .9);
+  border-top-color: transparent;
+  filter: drop-shadow(0 0 7px #ff8a3b);
+  z-index: 4;
+  animation: lowerArcGlow 4s ease-in-out infinite alternate;
+}
+
+.orbit-ring { display: none; }
+
+@keyframes lowerArcGlow {
+  from { opacity: .55; }
+  to { opacity: 1; }
 }
 
 @keyframes stars {
   from { transform: translateY(0); }
   to { transform: translateY(-30px); }
-}
-
-/* ANILLOS ORBITALES ANIMADOS */
-
-.orbit-ring {
-  position: absolute;
-  width: 82%;
-  height: 27%;
-  border-radius: 50%;
-  border: 3px solid transparent;
-  border-top-color: #fff0b0;
-  border-bottom-color: #ff9d00;
-  box-shadow:
-    0 0 12px #ffae00,
-    0 0 28px #ff7900;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.ring-one {
-  transform: rotateX(65deg) rotateZ(-15deg);
-  animation: orbitOne 12s linear infinite;
-}
-
-.ring-two {
-  width: 94%;
-  height: 34%;
-  border-width: 2px;
-  opacity: .75;
-  transform: rotateX(65deg) rotateZ(45deg);
-  animation: orbitTwo 17s linear infinite;
-}
-
-.ring-three {
-  width: 72%;
-  height: 22%;
-  border-width: 2px;
-  opacity: .55;
-  transform: rotateX(65deg) rotateZ(85deg);
-  animation: orbitThree 9s linear infinite;
-}
-
-@keyframes orbitOne {
-  from { transform: rotateX(65deg) rotateZ(-15deg); }
-  to { transform: rotateX(65deg) rotateZ(345deg); }
-}
-
-@keyframes orbitTwo {
-  from { transform: rotateX(65deg) rotateZ(45deg); }
-  to { transform: rotateX(65deg) rotateZ(405deg); }
-}
-
-@keyframes orbitThree {
-  from { transform: rotateX(65deg) rotateZ(85deg); }
-  to { transform: rotateX(65deg) rotateZ(445deg); }
 }
 
 .topbar, .login-area, footer {
@@ -406,8 +399,7 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orbit-ring,
-  .background-glow::after,
+  .lower-arc,
   .vortex::before {
     animation: none !important;
   }
