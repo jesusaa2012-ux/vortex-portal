@@ -1,10 +1,12 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import "./App.css";
 
+type Mode = "login" | "register" | "forgot" | "reset";
+
 function App() {
-  const [mode, setMode] = useState<"login" | "register">("login");
+  const [mode, setMode] = useState<Mode>("login");
   const [showPassword, setShowPassword] = useState(false);
 
   const [username, setUsername] = useState("");
@@ -15,6 +17,23 @@ function App() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
 
+  // Detectar cuando el usuario abre un enlace de recuperación
+  useEffect(() => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "PASSWORD_RECOVERY") {
+        setMode("reset");
+        setMessage("");
+        setPassword("");
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -22,6 +41,7 @@ function App() {
     setMessage("");
 
     try {
+      // REGISTRO
       if (mode === "register") {
         const { data, error } = await supabase.auth.signUp({
           email,
@@ -34,16 +54,19 @@ function App() {
 
         if (error) throw error;
 
+        setMessageType("success");
+
         if (data.user && !data.session) {
-          setMessageType("success");
           setMessage(
             "¡Cuenta creada! Revisa tu correo electrónico y confirma tu dirección para activar tu cuenta."
           );
         } else {
-          setMessageType("success");
           setMessage("¡Tu cuenta ha sido creada correctamente!");
         }
-      } else {
+      }
+
+      // INICIO DE SESIÓN
+      else if (mode === "login") {
         const { error } = await supabase.auth.signInWithPassword({
           email,
           password,
@@ -53,6 +76,35 @@ function App() {
 
         setMessageType("success");
         setMessage("¡Inicio de sesión exitoso! Bienvenido a Vortex.");
+      }
+
+      // SOLICITAR RECUPERACIÓN
+      else if (mode === "forgot") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin,
+        });
+
+        if (error) throw error;
+
+        setMessageType("success");
+        setMessage(
+          "Si existe una cuenta con ese correo, recibirás un enlace para recuperar tu contraseña. Revisa tu bandeja de entrada."
+        );
+      }
+
+      // CAMBIAR CONTRASEÑA
+      else if (mode === "reset") {
+        const { error } = await supabase.auth.updateUser({
+          password,
+        });
+
+        if (error) throw error;
+
+        setMessageType("success");
+        setMessage("¡Contraseña actualizada correctamente! Ya puedes iniciar sesión con tu nueva contraseña.");
+
+        setPassword("");
+        setMode("login");
       }
     } catch (error) {
       setMessageType("error");
@@ -68,9 +120,11 @@ function App() {
     }
   }
 
-  function changeMode(newMode: "login" | "register") {
+  function changeMode(newMode: Mode) {
     setMode(newMode);
     setMessage("");
+    setPassword("");
+    setShowPassword(false);
   }
 
   return (
@@ -112,36 +166,49 @@ function App() {
           <h1>
             {mode === "login" ? (
               <>Bienvenido de <span>vuelta.</span></>
-            ) : (
+            ) : mode === "register" ? (
               <>Crea tu <span>cuenta.</span></>
+            ) : mode === "forgot" ? (
+              <>Recupera tu <span>cuenta.</span></>
+            ) : (
+              <>Nueva <span>contraseña.</span></>
             )}
           </h1>
 
           <p className="subtitle">
             {mode === "login"
               ? "Accede a tu espacio dentro del universo Vortex."
-              : "Únete al universo Vortex y crea tu cuenta."}
+              : mode === "register"
+                ? "Únete al universo Vortex y crea tu cuenta."
+                : mode === "forgot"
+                  ? "Escribe tu correo y te enviaremos un enlace de recuperación."
+                  : "Establece una nueva contraseña para tu cuenta."}
           </p>
 
-          <div className="tabs">
-            <button
-              type="button"
-              className={mode === "login" ? "active" : ""}
-              onClick={() => changeMode("login")}
-            >
-              Iniciar sesión
-            </button>
+          {/* PESTAÑAS */}
+          {(mode === "login" || mode === "register") && (
+            <div className="tabs">
+              <button
+                type="button"
+                className={mode === "login" ? "active" : ""}
+                onClick={() => changeMode("login")}
+              >
+                Iniciar sesión
+              </button>
 
-            <button
-              type="button"
-              className={mode === "register" ? "active" : ""}
-              onClick={() => changeMode("register")}
-            >
-              Registrarse
-            </button>
-          </div>
+              <button
+                type="button"
+                className={mode === "register" ? "active" : ""}
+                onClick={() => changeMode("register")}
+              >
+                Registrarse
+              </button>
+            </div>
+          )}
 
           <form onSubmit={handleSubmit}>
+
+            {/* NOMBRE DE USUARIO */}
             {mode === "register" && (
               <label>
                 NOMBRE DE USUARIO
@@ -156,45 +223,77 @@ function App() {
               </label>
             )}
 
-            <label>
-              CORREO ELECTRÓNICO
-              <input
-                type="email"
-                placeholder="tu@correo.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </label>
-
-            <label>
-              CONTRASEÑA
-              <div className="password-box">
+            {/* CORREO */}
+            {mode !== "reset" && (
+              <label>
+                CORREO ELECTRÓNICO
                 <input
-                  type={showPassword ? "text" : "password"}
-                  placeholder="••••••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  type="email"
+                  placeholder="tu@correo.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   required
-                  minLength={6}
                 />
+              </label>
+            )}
 
+            {/* CONTRASEÑA */}
+            {(mode === "login" ||
+              mode === "register" ||
+              mode === "reset") && (
+              <label>
+                {mode === "reset"
+                  ? "NUEVA CONTRASEÑA"
+                  : "CONTRASEÑA"}
+
+                <div className="password-box">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="••••••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    minLength={6}
+                  />
+
+                  <button
+                    type="button"
+                    className="show-password"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? "Ocultar" : "Mostrar"}
+                  </button>
+                </div>
+              </label>
+            )}
+
+            {/* OLVIDÉ MI CONTRASEÑA */}
+            {mode === "login" && (
+              <div style={{ textAlign: "right", marginBottom: "18px" }}>
                 <button
                   type="button"
-                  className="show-password"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() => changeMode("forgot")}
+                  style={{
+                    background: "transparent",
+                    border: "none",
+                    color: "#ffbd36",
+                    cursor: "pointer",
+                    fontSize: "11px",
+                  }}
                 >
-                  {showPassword ? "Ocultar" : "Mostrar"}
+                  ¿Olvidaste tu contraseña?
                 </button>
               </div>
-            </label>
+            )}
 
+            {/* CONDICIONES */}
             {mode === "register" && (
               <p className="terms">
                 Al registrarte aceptas las condiciones de Vortex Portal.
               </p>
             )}
 
+            {/* MENSAJES */}
             {message && (
               <div
                 role="status"
@@ -216,6 +315,7 @@ function App() {
               </div>
             )}
 
+            {/* BOTÓN PRINCIPAL */}
             <button
               className="submit-button"
               type="submit"
@@ -225,11 +325,34 @@ function App() {
                 ? "PROCESANDO..."
                 : mode === "login"
                   ? "ENTRAR A VORTEX"
-                  : "CREAR MI CUENTA"}
+                  : mode === "register"
+                    ? "CREAR MI CUENTA"
+                    : mode === "forgot"
+                      ? "ENVIAR ENLACE"
+                      : "ACTUALIZAR CONTRASEÑA"}
 
               <span>→</span>
             </button>
           </form>
+
+          {/* VOLVER */}
+          {(mode === "forgot" || mode === "reset") && (
+            <button
+              type="button"
+              onClick={() => changeMode("login")}
+              style={{
+                display: "block",
+                margin: "18px auto 0",
+                background: "transparent",
+                border: "none",
+                color: "#aaa",
+                cursor: "pointer",
+                fontSize: "12px",
+              }}
+            >
+              ← Volver al inicio de sesión
+            </button>
+          )}
 
           <div className="secure">
             <span>◈</span> ACCESO SEGURO · VORTEX PORTAL
