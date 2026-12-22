@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
@@ -27,6 +28,18 @@ body {
   background: radial-gradient(ellipse at 50% 45%, #17120a 0%, #080807 38%, #020202 78%);
 }
 
+/* VIDEO DE FONDO */
+.background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ESTRELLAS */
 .vortex::before {
   content: "";
   position: absolute;
@@ -54,7 +67,7 @@ body {
   background: radial-gradient(ellipse at center, transparent 20%, #000 100%);
 }
 
-/* Agujero negro y disco de acrecion */
+/* AGUJERO NEGRO Y DISCO DE ACRECIÓN */
 .background-glow {
   position: absolute;
   z-index: 1;
@@ -67,7 +80,6 @@ body {
   perspective: 1000px;
 }
 
-/* Sombra central del agujero negro */
 .background-glow::before {
   content: "";
   position: absolute;
@@ -82,7 +94,6 @@ body {
   box-shadow: 0 0 30px 18px #000, 0 0 65px 22px rgba(255, 95, 15, .24);
 }
 
-/* Disco horizontal brillante, delante y detrás del agujero */
 .background-glow::after {
   content: "";
   position: absolute;
@@ -151,7 +162,9 @@ body {
   animation: lowerArcGlow 4s ease-in-out infinite alternate;
 }
 
-.orbit-ring { display: none; }
+.orbit-ring {
+  display: none;
+}
 
 @keyframes lowerArcGlow {
   from { opacity: .55; }
@@ -163,6 +176,7 @@ body {
   to { transform: translateY(-30px); }
 }
 
+/* CONTENIDO POR ENCIMA DEL VIDEO */
 .topbar, .login-area, footer {
   position: relative;
   z-index: 3;
