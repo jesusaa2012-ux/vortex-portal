@@ -201,7 +201,7 @@ footer {
   place-items: center;
   padding: 35px 20px 55px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .login-card {
