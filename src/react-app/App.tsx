@@ -222,7 +222,7 @@ function App() {
               {/* DISCORD OFICIAL VORTECH */}
               <a
                 className="social-card"
-                href="https://discord.gg/x9C45ssEM"
+                href="https://discord.gg/e7rzBzgEa"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{ textDecoration: "none", color: "inherit" }}
@@ -235,23 +235,53 @@ function App() {
                 </div>
               </a>
 
-              <div className="social-card">
+              {/* YOUTUBE OFICIAL VORTECHX */}
+              <a
+                className="social-card"
+                href="https://www.youtube.com/@Vortechx-official"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
                 <span className="social-icon">▶</span>
                 <div>
                   <h3>YouTube</h3>
                   <p>Suscríbete a nuestro canal</p>
-                  <small>ENLACE PRÓXIMAMENTE</small>
+                  <small>VISITAR CANAL ↗</small>
                 </div>
-              </div>
+              </a>
 
-              <div className="social-card">
+              {/* TIKTOK OFICIAL VORTECHX */}
+              <a
+                className="social-card"
+                href="https://www.tiktok.com/@official.vortechx"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
                 <span className="social-icon">♪</span>
                 <div>
                   <h3>TikTok</h3>
                   <p>Síguenos en TikTok</p>
-                  <small>ENLACE PRÓXIMAMENTE</small>
+                  <small>VISITAR PERFIL ↗</small>
                 </div>
-              </div>
+              </a>
+
+              {/* INSTAGRAM OFICIAL VORTECHX */}
+              <a
+                className="social-card"
+                href="https://www.instagram.com/official.vortechx/"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: "none", color: "inherit" }}
+              >
+                <span className="social-icon">◎</span>
+                <div>
+                  <h3>Instagram</h3>
+                  <p>Síguenos en Instagram</p>
+                  <small>VISITAR PERFIL ↗</small>
+                </div>
+              </a>
             </div>
           </section>
         </section>
