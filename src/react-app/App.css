@@ -1,12 +1,11 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 * {
   box-sizing: border-box;
 }
 
-html,
-body,
-#root {
+html, body, #root {
   width: 100%;
   min-height: 100%;
   margin: 0;
@@ -26,11 +25,9 @@ body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  background:
-    radial-gradient(ellipse at 50% 45%, #17120a 0%, #080807 38%, #020202 78%);
+  background: radial-gradient(ellipse at 50% 45%, #17120a 0%, #080807 38%, #020202 78%);
 }
 
-/* ESTRELLAS */
 .vortex::before {
   content: "";
   position: absolute;
@@ -58,7 +55,6 @@ body {
   background: radial-gradient(ellipse at center, transparent 20%, #000 100%);
 }
 
-/* AGUJERO NEGRO */
 .background-glow {
   position: absolute;
   z-index: 0;
@@ -105,30 +101,14 @@ body {
     transparent 360deg
   );
   filter: blur(12px);
-  mask: radial-gradient(
-    ellipse,
-    transparent 0%,
-    transparent 30%,
-    #000 34%,
-    #000 43%,
-    transparent 49%
-  );
-  -webkit-mask: radial-gradient(
-    ellipse,
-    transparent 0%,
-    transparent 30%,
-    #000 34%,
-    #000 43%,
-    transparent 49%
-  );
+  mask: radial-gradient(ellipse, transparent 30%, #000 34%, #000 43%, transparent 49%);
+  -webkit-mask: radial-gradient(ellipse, transparent 30%, #000 34%, #000 43%, transparent 49%);
   animation: blackHole 18s linear infinite;
   z-index: 1;
 }
 
 @keyframes blackHole {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes stars {
@@ -136,10 +116,7 @@ body {
   to { transform: translateY(-30px); }
 }
 
-/* CONTENIDO */
-.topbar,
-.login-area,
-footer {
+.topbar, .login-area, footer {
   position: relative;
   z-index: 3;
 }
@@ -203,9 +180,7 @@ footer {
   background: rgba(10, 10, 9, .76);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
-  box-shadow:
-    0 20px 80px rgba(0, 0, 0, .7),
-    0 0 45px rgba(255, 174, 36, .08);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, .7), 0 0 45px rgba(255, 174, 36, .08);
 }
 
 .orb {
