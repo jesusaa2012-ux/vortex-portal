@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import type { Session } from "@supabase/supabase-js";
 import { supabase } from "./supabase";
 import "./App.css";
 
@@ -7,6 +8,7 @@ type Mode = "login" | "register" | "forgot" | "reset";
 
 function App() {
   const [mode, setMode] = useState<Mode>("login");
+  const [session, setSession] = useState<Session | null>(null);
   const [showPassword, setShowPassword] = useState(false);
 
   const [username, setUsername] = useState("");
@@ -17,10 +19,17 @@ function App() {
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"success" | "error">("success");
 
+  // Recuperar sesión y escuchar cambios de autenticación
   useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+    });
+
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((event) => {
+    } = supabase.auth.onAuthStateChange((event, newSession) => {
+      setSession(newSession);
+
       if (event === "PASSWORD_RECOVERY") {
         setMode("reset");
         setMessage("");
@@ -28,14 +37,11 @@ function App() {
       }
     });
 
-    return () => {
-      subscription.unsubscribe();
-    };
+    return () => subscription.unsubscribe();
   }, []);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
     setLoading(true);
     setMessage("");
 
@@ -56,7 +62,7 @@ function App() {
 
         if (data.user && !data.session) {
           setMessage(
-            "¡Cuenta creada! Revisa tu correo electrónico y confirma tu dirección para activar tu cuenta."
+            "¡Cuenta creada! Revisa tu correo y confirma tu dirección para activar tu cuenta."
           );
         } else {
           setMessage("¡Tu cuenta ha sido creada correctamente!");
@@ -68,9 +74,6 @@ function App() {
         });
 
         if (error) throw error;
-
-        setMessageType("success");
-        setMessage("¡Inicio de sesión exitoso! Bienvenido a Vortex.");
       } else if (mode === "forgot") {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: window.location.origin,
@@ -80,30 +83,27 @@ function App() {
 
         setMessageType("success");
         setMessage(
-          "Si existe una cuenta con ese correo, recibirás un enlace para recuperar tu contraseña. Revisa tu bandeja de entrada."
+          "Si existe una cuenta con ese correo, recibirás un enlace para recuperar tu contraseña."
         );
       } else if (mode === "reset") {
-        const { error } = await supabase.auth.updateUser({
-          password,
-        });
+        const { error } = await supabase.auth.updateUser({ password });
 
         if (error) throw error;
 
-        setMessageType("success");
-        setMessage("¡Contraseña actualizada correctamente! Ya puedes iniciar sesión con tu nueva contraseña.");
+        await supabase.auth.signOut();
 
+        setMessageType("success");
+        setMessage("¡Contraseña actualizada! Ya puedes iniciar sesión.");
         setPassword("");
         setMode("login");
       }
     } catch (error) {
       setMessageType("error");
-
-      const errorMessage =
+      setMessage(
         error instanceof Error
           ? error.message
-          : "Ha ocurrido un error inesperado.";
-
-      setMessage(errorMessage);
+          : "Ha ocurrido un error inesperado."
+      );
     } finally {
       setLoading(false);
     }
@@ -116,9 +116,150 @@ function App() {
     setShowPassword(false);
   }
 
+  async function handleLogout() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      setMessageType("error");
+      setMessage(error.message);
+    } else {
+      setMode("login");
+      setMessage("");
+      setEmail("");
+      setPassword("");
+    }
+  }
+
+  const displayName =
+    session?.user.user_metadata?.username ||
+    session?.user.email?.split("@")[0] ||
+    "Usuario";
+
+  // PÁGINA PRINCIPAL DESPUÉS DEL INICIO DE SESIÓN
+  if (session && mode !== "reset") {
+    return (
+      <main className="portal">
+        <header className="portal-topbar">
+          <div className="brand">
+            <div className="brand-icon">V</div>
+            <span>
+              VORTEX<span className="brand-light"> PORTAL</span>
+            </span>
+          </div>
+
+          <div className="portal-account">
+            <span className="portal-online">
+              <span className="status-dot" />
+              EN LÍNEA
+            </span>
+
+            <span className="portal-username">
+              ◉ {displayName}
+            </span>
+
+            <button
+              className="portal-logout"
+              onClick={handleLogout}
+            >
+              ↪ Cerrar sesión
+            </button>
+          </div>
+        </header>
+
+        <section className="portal-content">
+          <div className="portal-hero">
+            <div className="portal-eyebrow">WELCOME TO THE FUTURE</div>
+
+            <h1>
+              Bienvenido al
+              <br />
+              universo <span>Vortex.</span>
+            </h1>
+
+            <p>
+              Descubre Vortex Launcher, una nueva forma de disfrutar
+              tus herramientas y experiencias.
+            </p>
+          </div>
+
+          <section className="launcher-panel">
+            <div className="launcher-symbol">V</div>
+
+            <div className="launcher-info">
+              <div className="launcher-heading">
+                <h2>VORTEX LAUNCHER</h2>
+                <span className="coming-soon">PRÓXIMAMENTE</span>
+              </div>
+
+              <p>
+                Tu acceso rápido a todas las herramientas, funciones
+                y experiencias de Vortex, en un solo lugar.
+              </p>
+
+              <div className="launcher-features">
+                <span>✦ Rendimiento superior</span>
+                <span>◇ Diseño futurista</span>
+                <span>⚙ Actualizaciones constantes</span>
+              </div>
+            </div>
+
+            <div className="download-area">
+              <button className="download-button" disabled>
+                ↓ DESCARGAR VORTEX LAUNCHER
+              </button>
+
+              <span>El instalador estará disponible próximamente.</span>
+            </div>
+          </section>
+
+          <section className="social-section">
+            <div className="section-heading">
+              <h2>Nuestras redes</h2>
+              <p>Síguenos en nuestras redes oficiales.</p>
+            </div>
+
+            <div className="social-grid">
+              <div className="social-card">
+                <span className="social-icon">◉</span>
+                <div>
+                  <h3>Discord</h3>
+                  <p>Únete a nuestra comunidad</p>
+                  <small>ENLACE PRÓXIMAMENTE</small>
+                </div>
+              </div>
+
+              <div className="social-card">
+                <span className="social-icon">▶</span>
+                <div>
+                  <h3>YouTube</h3>
+                  <p>Suscríbete a nuestro canal</p>
+                  <small>ENLACE PRÓXIMAMENTE</small>
+                </div>
+              </div>
+
+              <div className="social-card">
+                <span className="social-icon">♪</span>
+                <div>
+                  <h3>TikTok</h3>
+                  <p>Síguenos en TikTok</p>
+                  <small>ENLACE PRÓXIMAMENTE</small>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <footer className="portal-footer">
+          <span>© 2026 VORTEX PORTAL</span>
+          <span>POWERED BY VORTEX</span>
+        </footer>
+      </main>
+    );
+  }
+
+  // PANTALLA DE ACCESO Y REGISTRO
   return (
     <main className="vortex">
-      {/* VIDEO DE FONDO */}
       <video
         className="background-video"
         autoPlay
@@ -130,7 +271,6 @@ function App() {
         <source src="/background.mp4" type="video/mp4" />
       </video>
 
-      {/* ENCABEZADO */}
       <header className="topbar">
         <div className="brand">
           <div className="brand-icon">V</div>
@@ -144,7 +284,6 @@ function App() {
         </span>
       </header>
 
-      {/* FORMULARIO */}
       <section className="login-area">
         <div className="login-card">
           <div className="orb">V</div>
@@ -174,7 +313,6 @@ function App() {
           </p>
 
           <form onSubmit={handleSubmit}>
-            {/* NOMBRE DE USUARIO */}
             {mode === "register" && (
               <label>
                 NOMBRE DE USUARIO
@@ -189,7 +327,6 @@ function App() {
               </label>
             )}
 
-            {/* CORREO */}
             {mode !== "reset" && (
               <label>
                 CORREO ELECTRÓNICO
@@ -203,14 +340,11 @@ function App() {
               </label>
             )}
 
-            {/* CONTRASEÑA */}
             {(mode === "login" ||
               mode === "register" ||
               mode === "reset") && (
               <label>
-                {mode === "reset"
-                  ? "NUEVA CONTRASEÑA"
-                  : "CONTRASEÑA"}
+                {mode === "reset" ? "NUEVA CONTRASEÑA" : "CONTRASEÑA"}
 
                 <div className="password-box">
                   <input
@@ -233,7 +367,12 @@ function App() {
               </label>
             )}
 
-            {/* MENSAJES */}
+            {mode === "register" && (
+              <p className="terms">
+                Al registrarte aceptas las condiciones de Vortex Portal.
+              </p>
+            )}
+
             {message && (
               <div
                 role="status"
@@ -255,7 +394,6 @@ function App() {
               </div>
             )}
 
-            {/* BOTÓN PRINCIPAL */}
             <button
               className="submit-button"
               type="submit"
@@ -274,40 +412,13 @@ function App() {
               <span>→</span>
             </button>
 
-            {/* ENLACES PEQUEÑOS */}
             {mode === "login" && (
-              <div style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: "10px",
-                marginTop: "16px",
-              }}>
-                <button
-                  type="button"
-                  onClick={() => changeMode("register")}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    color: "#ffbd36",
-                    cursor: "pointer",
-                    fontSize: "12px",
-                  }}
-                >
+              <div className="auth-links">
+                <button type="button" onClick={() => changeMode("register")}>
                   ¿No tienes cuenta? Regístrate
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => changeMode("forgot")}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    color: "#aaa",
-                    cursor: "pointer",
-                    fontSize: "11px",
-                  }}
-                >
+                <button type="button" onClick={() => changeMode("forgot")}>
                   ¿Olvidaste tu contraseña?
                 </button>
               </div>
@@ -315,37 +426,20 @@ function App() {
 
             {mode === "register" && (
               <button
+                className="auth-back"
                 type="button"
                 onClick={() => changeMode("login")}
-                style={{
-                  display: "block",
-                  margin: "16px auto 0",
-                  background: "transparent",
-                  border: "none",
-                  color: "#ffbd36",
-                  cursor: "pointer",
-                  fontSize: "12px",
-                }}
               >
                 ¿Ya tienes cuenta? Inicia sesión
               </button>
             )}
           </form>
 
-          {/* VOLVER */}
           {(mode === "forgot" || mode === "reset") && (
             <button
+              className="auth-back"
               type="button"
               onClick={() => changeMode("login")}
-              style={{
-                display: "block",
-                margin: "18px auto 0",
-                background: "transparent",
-                border: "none",
-                color: "#aaa",
-                cursor: "pointer",
-                fontSize: "12px",
-              }}
             >
               ← Volver al inicio de sesión
             </button>
@@ -357,7 +451,6 @@ function App() {
         </div>
       </section>
 
-      {/* PIE DE PÁGINA */}
       <footer>
         <span>© 2026 VORTEX PORTAL</span>
         <span>POWERED BY VORTEX</span>
