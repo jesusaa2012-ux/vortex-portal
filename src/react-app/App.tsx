@@ -88,12 +88,7 @@ function App() {
         <source src="/background.mp4" type="video/mp4" />
       </video>
 
-      <div className="background-glow">
-        <div className="accretion-disk" />
-        <div className="lensing-arc" />
-        <div className="lower-arc" />
-      </div>
-
+      {/* ENCABEZADO */}
       <header className="topbar">
         <div className="brand">
           <div className="brand-icon">V</div>
@@ -107,6 +102,7 @@ function App() {
         </span>
       </header>
 
+      {/* FORMULARIO */}
       <section className="login-area">
         <div className="login-card">
           <div className="orb">V</div>
@@ -241,10 +237,12 @@ function App() {
         </div>
       </section>
 
+      {/* PIE DE PÁGINA */}
       <footer>
         <span>© 2026 VORTEX PORTAL</span>
         <span>POWERED BY VORTEX</span>
       </footer>
+
     </main>
   );
 }
