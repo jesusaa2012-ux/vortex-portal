@@ -295,3 +295,390 @@ footer {
     font-size: 26px;
   }
 }
+
+/* =====================================
+   VORTEX PORTAL - PÁGINA PRINCIPAL
+===================================== */
+
+.portal {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(174, 119, 28, .12), transparent 45%),
+    linear-gradient(145deg, #080807, #11110f 55%, #050505);
+}
+
+/* ENCABEZADO */
+
+.portal-topbar {
+  width: 100%;
+  min-height: 82px;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(218, 169, 76, .22);
+  background: rgba(5, 5, 5, .82);
+  backdrop-filter: blur(18px);
+  position: relative;
+  z-index: 2;
+}
+
+.portal-account {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.portal-online {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d5b16b;
+  font-weight: 700;
+}
+
+.portal-username {
+  color: #ddd;
+}
+
+.portal-logout {
+  background: rgba(255,255,255,.04);
+  border: 1px solid #444039;
+  color: #ddd;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.portal-logout:hover {
+  color: #ffc247;
+  border-color: #c18a32;
+  background: rgba(255,190,65,.07);
+}
+
+/* CONTENIDO */
+
+.portal-content {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 55px 35px 70px;
+  flex: 1;
+}
+
+/* BIENVENIDA */
+
+.portal-hero {
+  padding: 35px 20px 65px;
+  border-left: 3px solid #d5a443;
+  padding-left: 28px;
+  margin-bottom: 35px;
+}
+
+.portal-eyebrow {
+  color: #d5a443;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  margin-bottom: 17px;
+}
+
+.portal-hero h1 {
+  font-size: clamp(35px, 5vw, 58px);
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: -2px;
+}
+
+.portal-hero h1 span {
+  color: #d8aa50;
+}
+
+.portal-hero p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 620px;
+  margin-top: 20px;
+}
+
+/* PANEL LAUNCHER */
+
+.launcher-panel {
+  display: grid;
+  grid-template-columns: 150px 1fr 290px;
+  align-items: center;
+  gap: 30px;
+  padding: 35px;
+  border: 1px solid rgba(210, 164, 70, .35);
+  border-radius: 18px;
+  background: linear-gradient(
+    130deg,
+    rgba(30, 29, 26, .94),
+    rgba(10, 10, 9, .96)
+  );
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.35),
+    0 0 35px rgba(203, 151, 53, .045);
+  transition: border-color .3s, transform .3s;
+}
+
+.launcher-panel:hover {
+  border-color: rgba(218, 169, 76, .65);
+  transform: translateY(-3px);
+}
+
+.launcher-symbol {
+  width: 125px;
+  height: 125px;
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  border: 1px solid rgba(255,190,65,.4);
+  background: radial-gradient(circle, #4b3514, #17130c 70%);
+  color: #ffc247;
+  font-size: 75px;
+  font-weight: 800;
+  box-shadow: 0 0 35px rgba(255,174,36,.12);
+}
+
+.launcher-info {
+  min-width: 0;
+}
+
+.launcher-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.launcher-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: .5px;
+}
+
+.coming-soon {
+  padding: 6px 11px;
+  border-radius: 20px;
+  border: 1px solid #b98937;
+  color: #e8b957;
+  background: rgba(190,137,46,.12);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.launcher-info > p {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 15px 0 20px;
+}
+
+.launcher-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  color: #c5ad7c;
+  font-size: 11px;
+}
+
+.download-area {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 13px;
+}
+
+.download-button {
+  width: 100%;
+  padding: 17px 12px;
+  border-radius: 10px;
+  border: 1px solid #a77a2d;
+  background: linear-gradient(110deg, #30230e, #60451b, #30230e);
+  color: #e8c477;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+.download-area > span {
+  color: #777;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* REDES SOCIALES */
+
+.social-section {
+  margin-top: 55px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+  margin: 0;
+}
+
+.section-heading p {
+  color: #888;
+  font-size: 12px;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 125px;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #39352c;
+  background: linear-gradient(135deg, #1b1a17, #0b0b0a);
+  transition: .25s;
+}
+
+.social-card:hover {
+  transform: translateY(-5px);
+  border-color: #c69a48;
+  box-shadow: 0 12px 35px rgba(190,143,57,.09);
+}
+
+.social-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(207,161,70,.1);
+  color: #e3b85f;
+  font-size: 27px;
+}
+
+.social-card h3 {
+  margin: 0 0 7px;
+  font-size: 16px;
+}
+
+.social-card p {
+  margin: 0 0 8px;
+  color: #999;
+  font-size: 11px;
+}
+
+.social-card small {
+  color: #c69a48;
+  font-size: 9px;
+  letter-spacing: .5px;
+}
+
+/* PIE DE PÁGINA */
+
+.portal-footer {
+  min-height: 65px;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid rgba(218,169,76,.2);
+  background: rgba(5,5,5,.7);
+  color: #777;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .launcher-panel {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .launcher-symbol {
+    width: 100px;
+    height: 100px;
+    font-size: 60px;
+  }
+
+  .download-area {
+    grid-column: 1 / -1;
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .portal-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .portal-account {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .portal-content {
+    padding: 35px 18px 45px;
+  }
+
+  .portal-hero {
+    padding-left: 18px;
+  }
+
+  .portal-hero h1 {
+    font-size: 36px;
+  }
+
+  .launcher-panel {
+    grid-template-columns: 1fr;
+    padding: 23px;
+  }
+
+  .launcher-symbol {
+    margin: 0 auto;
+  }
+
+  .launcher-heading h2 {
+    font-size: 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .portal-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
