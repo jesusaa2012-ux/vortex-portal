@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { supabase } from "./supabase";
 import "./App.css";
@@ -26,9 +27,7 @@ function App() {
           email,
           password,
           options: {
-            data: {
-              username,
-            },
+            data: { username },
             emailRedirectTo: window.location.origin,
           },
         });
@@ -76,6 +75,19 @@ function App() {
 
   return (
     <main className="vortex">
+
+      {/* VIDEO DE FONDO */}
+      <video
+        className="background-video"
+        autoPlay
+        muted
+        loop
+        playsInline
+        aria-hidden="true"
+      >
+        <source src="/background.mp4" type="video/mp4" />
+      </video>
+
       <div className="background-glow">
         <div className="accretion-disk" />
         <div className="lensing-arc" />
